@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Softrock — Canadian Sovereign Launch</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0f1117;
+      --mid:     #3d4357;
+      --subtle:  #6b7280;
+      --rule:    #e2e5ec;
+      --accent:  #c8102e;   /* Canadian red */
+      --sky:     #0a1628;   /* deep space navy */
+      --page:    #ffffff;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+      background: #f0f2f5;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Page shell ── */
+    .page {
+      max-width: 780px;
+      margin: 40px auto;
+      background: var(--page);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.12);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--sky);
+      padding: 52px 56px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -40px; top: -60px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: 60px; top: 20px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .wordmark {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      max-width: 560px;
+    }
+
+    .hero-sub {
+      margin-top: 14px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .raise-pill {
+      display: inline-block;
+      margin-top: 28px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 2px;
+    }
+
+    /* ── Body ── */
+    .body {
+      padding: 48px 56px 52px;
+      display: grid;
+      gap: 36px;
+    }
+
+    /* ── Section ── */
+    section { display: grid; gap: 14px; }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.3;
+    }
+
+    section p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--mid);
+    }
+
+    section p strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ── Bullet list ── */
+    .bullets {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bullet {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .bullet-dot {
+      flex-shrink: 0;
+      margin-top: 6px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .bullet p {
+      margin: 0;
+    }
+
+    /* ── Three conditions ── */
+    .conditions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .condition {
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent);
+      padding: 20px 18px;
+    }
+
+    .condition-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .condition strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .condition p {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--mid);
+      margin: 0;
+    }
+
+    /* ── Metrics strip ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--rule);
+    }
+
+    .metric {
+      padding: 18px 16px;
+      border-right: 1px solid var(--rule);
+      text-align: center;
+    }
+
+    .metric:last-child { border-right: none; }
+
+    .metric-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--subtle);
+      line-height: 1.4;
+    }
+
+    /* ── Closing argument ── */
+    .argument {
+      background: #f7f8fa;
+      border-left: 3px solid var(--accent);
+      padding: 24px 26px;
+    }
+
+    .argument p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--mid);
+      margin-bottom: 12px;
+    }
+
+    .argument p:last-child { margin-bottom: 0; }
+
+    .argument p strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 1px solid var(--rule);
+      padding: 18px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-size: 11px;
+      color: var(--subtle);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-stages {
+      display: flex;
+      gap: 0;
+    }
+
+    .stage {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border: 1px solid var(--rule);
+      border-right: none;
+      color: var(--mid);
+    }
+
+    .stage:last-child { border-right: 1px solid var(--rule); }
+
+    .stage span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ── Divider ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: white; }
+      .page { margin: 0; box-shadow: none; max-width: 100%; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .raise-pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .condition { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .argument { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .bullet-dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="wordmark">Softrock Space &nbsp;·&nbsp; Confidential</div>
+      <h1>Canadian Sovereign Launch for the Polar Economy</h1>
+      <div class="hero-sub">A software-first orbital launch company built for Canada's geographic moment</div>
+      <div class="raise-pill">Seed Round &nbsp;·&nbsp; $10M</div>
+    </div>
+
+    <!-- Body -->
+    <div class="body">
+
+      <!-- Metrics -->
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val">$25B</div>
+          <div class="metric-label">Small sat market by 2035</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">$280M</div>
+          <div class="metric-label">To first orbital attempt</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">12</div>
+          <div class="metric-label">Person founding team</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0</div>
+          <div class="metric-label">Operational small methane/LOX rockets</div>
+        </div>
+      </div>
+
+      <!-- The Moment -->
+      <section>
+        <div class="section-label">The Moment</div>
+        <p>Canada has just created the regulatory framework for commercial launches from Canadian soil. The global small satellite market is growing from $7B toward $25B by 2035. The dominant orbit for this market — sun-synchronous and polar — is one where <strong>Canada has a geographic advantage that no equatorial launch site can replicate.</strong> And for the first time, AI, LLMs, and additive manufacturing have made it possible to build a launch vehicle with a software company's capital efficiency.</p>
+        <p>This window is open now. It will not stay open.</p>
+      </section>
+
+      <hr>
+
+      <!-- Opportunity -->
+      <section>
+        <div class="section-label">The Opportunity Is Structurally Unique</div>
+        <p>Canada sits at 45°–58°N. This is not a limitation — it is a competitive advantage. Sun-synchronous and polar orbits are the backbone of Earth observation, Arctic monitoring, and broadband constellations. Launching to these orbits from Canada requires no plane-change maneuver; launching from Florida or French Guiana does. <strong>Canada is geographically optimized for the fastest-growing commercial orbit class.</strong></p>
+        <p>Every Canadian-built satellite — from MDA, from Telesat, from the Canadian government — launches on American or European rockets, subject to foreign export controls, foreign schedules, and foreign pricing. The Arctic sovereignty agenda, the Five Eyes intelligence posture, and the growing commercial EO sector all have the same unmet need: <strong>a Canadian way to orbit.</strong> No operational small methane/LOX orbital rocket exists today. The market gap is real.</p>
+      </section>
+
+      <hr>
+
+      <!-- Strategy -->
+      <section>
+        <div class="section-label">The Strategy — A Software Company That Launches Rockets</div>
+        <p>Traditional rocket development costs $700M–$1.1B and takes a decade because it treats engineering as a hardware problem from day one. We treat it as a software problem for as long as physics allows.</p>
+
+        <div class="bullets">
+          <div class="bullet">
+            <div class="bullet-dot"></div>
+            <p>An AI/ML-augmented team of 12 spends the first 18 months in simulation — LLM-synthesized combustion research, generative design, digital twins, regulatory pre-application — before touching metal</p>
+          </div>
+          <div class="bullet">
+            <div class="bullet-dot"></div>
+            <p>3D-printed methane/LOX engines iterate in days, not months, with a fraction of the tooling cost</p>
+          </div>
+          <div class="bullet">
+            <div class="bullet-dot"></div>
+            <p>Existing launch ranges (Kodiak or Andøya) host the first flights, deferring the $150–300M Canadian site build until the vehicle is proven and customers are contracted</p>
+          </div>
+          <div class="bullet">
+            <div class="bullet-dot"></div>
+            <p>Capital raised in milestone-gated stages — <strong>$10M → $50M → $150M</strong> — not as a single $700M infrastructure bet</p>
+          </div>
+        </div>
+
+        <p><strong>The result:</strong> First orbital attempt for $180–280M. A team that peaks at 130 people, not 500. A business that can survive a market shift because it hasn't burned the capital before validating the product.</p>
+      </section>
+
+      <hr>
+
+      <!-- What Has to Be True -->
+      <section>
+        <div class="section-label">What Has to Be True</div>
+        <div class="conditions">
+          <div class="condition">
+            <div class="condition-num">01</div>
+            <strong>The CTO Hire</strong>
+            <p>One world-class propulsion engineer who has solved combustion instability on real hardware. Canada has a diaspora trained at SpaceX, Blue Origin, and DLR who have reason to return. Hard — but findable.</p>
+          </div>
+          <div class="condition">
+            <div class="condition-num">02</div>
+            <strong>Government Anchor Contracts</strong>
+            <p>CSA or DND commits to 5–8 launches per year at sovereign-capability pricing. Covers fixed costs in early years. The policy rationale — Arctic, Five Eyes, domestic supply chain — is compelling.</p>
+          </div>
+          <div class="condition">
+            <div class="condition-num">03</div>
+            <strong>Reusability in 7 Years</strong>
+            <p>Methane/LOX is not about propellant cost — it is about engine reuse. Reused engines change gross margin from $2–5M per launch to $8–12M. SpaceX and Blue Origin have proven the concept at scale.</p>
+          </div>
+        </div>
+      </section>
+
+      <hr>
+
+      <!-- The Argument -->
+      <section>
+        <div class="section-label">The Argument</div>
+        <div class="argument">
+          <p>Every piece of this has been tried before — but never assembled this way, in Canada, at this moment. Rocket Lab proved a small team could build an orbital rocket efficiently. Relativity Space proved additive manufacturing works for rocket hardware. Canada's AI ecosystem — Vector Institute, Mila, the Toronto-Montreal corridor — is world-class and untapped by aerospace. The Global Talent Stream makes Canada faster to hire international technical talent than the United States. And a new regulatory framework has just created the legal foundation that did not exist a year ago.</p>
+          <p>The window is: <strong>a new regulatory framework + a geographic advantage + AI tools that didn't exist five years ago + a talent pool uniquely accessible to a Canadian founder.</strong> Each alone is interesting. Together, they describe a company that cannot be built anywhere else in the world right now.</p>
+          <p><strong>The first $10M funds 18 months of pure software work and answers the hardest question: can the right team be assembled?</strong> Everything after that is de-risked by demonstrated milestones. The ask is not to bet on rockets — it is to bet on software-first thinking applied to a hard physical problem at exactly the right moment.</p>
+        </div>
+      </section>
+
+    </div><!-- /body -->
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-left">softrock.ca &nbsp;·&nbsp; 2026</div>
+      <div class="footer-stages">
+        <div class="stage">Seed <span>$10M</span></div>
+        <div class="stage">Series A <span>$50M</span></div>
+        <div class="stage">Series B <span>$150M</span></div>
+        <div class="stage">Series C+ <span>$100M+</span></div>
+      </div>
+    </div>
+
+  </div><!-- /page -->
+</body>
+</html>
